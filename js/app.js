@@ -7,71 +7,71 @@ const inputNota3 = document.querySelector("#input-nota3");
 const inputFaltas = document.querySelector("#input-faltas");
 const mensagem = document.querySelector("#mensagem");
 
-const nome = inputNome.value;
-const idade = Number(inputIdade.value);
-const nota1 = Number(inputNota1.value);
-const nota2 = Number(inputNota2.value);
-const nota3 = Number(inputNota3.value);
-const faltas = Number(inputFaltas.value);
 
 function validarCampos() {
-    
-    if (nome === "" || idade === "" || nota1 === "" || nota2 === "" || nota3 === "" || faltas === "") {
-        mensagem.textContent = "preencha todos os campos.";
-    return;
+
+    if (inputNome.value === "" || 
+        Number(inputIdade.value) === 0 || 
+        Number(inputNota1.value) === 0 || 
+        Number(inputNota2.value) === 0 || 
+        Number(inputNota3.value) === 0 || 
+        Number(inputFaltas.value) === 0
+    )  {
+       return true;
     } 
-};
+}
 
 function calcularMedia(nota1, nota2, nota3) {
     return (nota1 + nota2 + nota3) / 3;
-};
+}
 
 function verificarSituacao(media) {
 
-    if (media >= 7) {
+    if (media >= 7)
         return "Aprovado.";
-     }
-     if (media <= 6.9) {
+    if (media <= 6.9)
         return "Recuperção";
-     }
-     if (media <= 5) {
+    if (media <= 5)
         return "Reprovado";
-     }
-};
+}
 
 function verificarFrequencia(faltas) {
 
-    if (faltas <= 5) {
+    if (faltas <= 5)
         return "Frequência regular";
-    }
-    if (faltas > 5) {
+    if (faltas > 5)
         return "Frequência abaixo";
-    }
-};
+}
 
-function mostrarResultado() {
+function mostrarResultado(nota1, nota2, nota3) {
     
     const media_nota = calcularMedia(nota1, nota2, nota3);
     const situacao = verificarSituacao(media_nota);
-    const frequencia = verificarFrequencia(faltas);
+    const frequencia = verificarFrequencia(Number(inputFaltas.value));
 
-    const resultado = "Nome: " + nome + "\n Idade: " + idade + "\n Média: " + media_nota + "\n Situação: " + situacao + "\n Faltas: " + frequencia;
-    
+    const resultado = "Nome: " + inputNome.value + 
+        "\n Idade: " + Number(inputIdade.value) + 
+        "\n Média: " + media_nota + 
+        "\n Situação: " + situacao + 
+        "\n Faltas: " + frequencia;
 
     return resultado;
     
-};
+}
 
 function processarCadastro() {
-
-    return mostrarResultado();
-
-
-};
+    return mostrarResultado(
+        Number(inputNota1.value),
+        Number(inputNota2.value), 
+        Number(inputNota3.value)
+    );
+}
 
 formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
-    //validarCampos();
-    alert(processarCadastro());
-
+    
+    if(validarCampos())
+        alert("preencha todos os campos.");
+    else 
+        alert(processarCadastro());
 });
