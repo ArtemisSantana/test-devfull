@@ -16,7 +16,7 @@ const faltas = Number(inputFaltas.value);
 
 function validarCampos() {
     
-    if (nome === "" || data === "" || nota1 === "" || nota2 === "" || nota3 === "" || faltas === "") {
+    if (nome === "" || idade === "" || nota1 === "" || nota2 === "" || nota3 === "" || faltas === "") {
         mensagem.textContent = "preencha todos os campos.";
     return;
     } 
@@ -28,49 +28,50 @@ function calcularMedia(nota1, nota2, nota3) {
 
 function verificarSituacao(media) {
 
-    const sit = "";
-
     if (media >= 7) {
-        sit = "Aprovado";
+        return "Aprovado.";
      }
      if (media <= 6.9) {
-        sit = "Recuperção";
+        return "Recuperção";
      }
      if (media <= 5) {
-        sit = "Reprovado";
+        return "Reprovado";
      }
-
-     return sit;
 };
 
 function verificarFrequencia(faltas) {
 
-    const fre = "";
-
     if (faltas <= 5) {
-        fre = "Frequência regular";
+        return "Frequência regular";
     }
     if (faltas > 5) {
-        fre = "Frequência abaixo";
+        return "Frequência abaixo";
     }
 };
 
-function mostrarResultado(nome, idade, media, faltas) {
-    const verificarSituacao = verificarSituacao(media);
+function mostrarResultado() {
+    
+    const media_nota = calcularMedia(nota1, nota2, nota3);
+    const situacao = verificarSituacao(media_nota);
+    const frequencia = verificarFrequencia(faltas);
+
+    const resultado = "Nome: " + nome + "\n Idade: " + idade + "\n Média: " + media_nota + "\n Situação: " + situacao + "\n Faltas: " + frequencia;
+    
+
+    return resultado;
+    
 };
 
 function processarCadastro() {
-     validarCampos();
-    const media = calcularMedia(nota1, nota2, nota3);
-    const situacao = verificarSituacao(media);
-    const frequencia = verificarFrequencia(faltas);
 
-    mensagem.textContent = " Nome :" + nome + " Idade: " + idade + " Média: " + media + " Situação " + situacao + " Faltas: " + faltas + " Frequência " + frequencia;
-    console.log(mensagem.value);
-}
+    return mostrarResultado();
+
+
+};
 
 formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
-    processarCadastro();
+    //validarCampos();
+    alert(processarCadastro());
 
 });
